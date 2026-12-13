@@ -141,14 +141,6 @@ a{color:inherit}
 </div>
 </div>
 </div></section>
-<style>.trust{padding:36px 0}.trust .badges{margin-top:0;background:#D5DCE4;border-color:#D5DCE4;max-width:none}.trust .badges div{background:#fff;color:var(--ink)}.trust .badges span{color:var(--mut)}@media(min-width:700px){.trust .badges{grid-template-columns:repeat(4,1fr)}}</style>
-<section class="trust"><div class="wrap">
-<div class="badges">
-<div>Atendimento rápido<span>Direto pelo WhatsApp</span></div>
-<div>Técnicos especializados<span>Só cadeiras de escritório</span></div>
-<div>Peças de qualidade<span>Em cada reparo</span></div>
-<div>Garantia no serviço<span>Combinada no orçamento</span></div>
-</div></section>
 
 <style>
 .sec{padding:64px 0}
@@ -180,20 +172,46 @@ a{color:inherit}
 
 
 <style>
-.steps{margin-top:36px;display:grid;gap:0;border-top:1px solid #D5DCE4}
-.steps div{padding:24px 0;border-bottom:1px solid #D5DCE4;display:grid;grid-template-columns:56px 1fr;gap:4px 14px}
-.steps b{font-family:Inter;font-weight:600;font-size:30px;color:var(--blue);grid-row:span 2;line-height:1}
-.steps h3{font-family:Inter;font-weight:600;font-size:17px}
-.steps p{color:var(--mut);font-size:15px}
-@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);border-top:0;gap:32px}.steps div{border:0;border-top:3px solid var(--navy);padding-top:20px;grid-template-columns:1fr}.steps b{grid-row:auto;margin-bottom:10px}}
+.como{background:var(--bg)}
+.flow{margin-top:40px;display:grid;gap:22px;position:relative}
+.step{position:relative;background:#fff;border:1px solid #DCE4EE;border-radius:18px;padding:26px 22px 24px;box-shadow:0 10px 30px rgba(7,27,51,.06);transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(7,27,51,.12)}
+.step .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:#EAF1FB;border-radius:999px;padding:5px 12px}
+.step .ic{width:64px;height:64px;border-radius:18px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin:16px 0 14px;transform:rotate(-4deg)}
+.step:nth-child(2) .ic{background:var(--blue);transform:rotate(3deg)}
+.step:nth-child(3) .ic{background:#25D366;color:#06260F;transform:rotate(-3deg)}
+.step .ic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step .n{position:absolute;right:18px;top:8px;font-weight:800;font-size:84px;line-height:1;color:#EEF3F9;letter-spacing:-.05em;pointer-events:none;user-select:none}
+.step h3{position:relative;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.step p{position:relative;color:var(--mut);font-size:15.5px;margin-top:8px}
+.step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-22px;width:0;height:22px;border-left:2px dashed #9DB6D6}
+.done{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px}
+.done svg{width:20px;height:20px;fill:none;stroke:#25D366;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:860px){.flow{grid-template-columns:repeat(3,1fr);gap:28px}.step:not(:last-child)::after{left:auto;right:-28px;top:50%;bottom:auto;width:28px;height:0;border-left:0;border-top:2px dashed #9DB6D6}}
 </style>
-<section class="sec" id="como"><div class="wrap">
+<section class="sec como" id="como"><div class="wrap">
 <h2>Como funciona</h2>
-<div class="steps">
-<div><b>1</b><h3>Você pede o orçamento</h3><p>Use a calculadora ou chame no WhatsApp. Informe quantas cadeiras e o que elas precisam.</p></div>
-<div><b>2</b><h3>Avaliamos e combinamos</h3><p>Confirmamos valor, prazo e local do atendimento: na sua empresa ou no endereço da Nexar.</p></div>
-<div><b>3</b><h3>Cadeiras prontas</h3><p>Serviço executado com peças de qualidade e garantia combinada no orçamento.</p></div>
+<p class="lead">Três passos e a sua cadeira volta a trabalhar.</p>
+<div class="flow">
+<div class="step"><span class="tag">Passo 1</span><span class="n">1</span>
+<div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.2A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg></div>
+<h3>Você pede o orçamento</h3><p>Use a calculadora ou chame no WhatsApp. Informe quantas cadeiras e o que elas precisam.</p></div>
+<div class="step"><span class="tag">Passo 2</span><span class="n">2</span>
+<div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6M9 11l2 2 4-4M9 17h6"/></svg></div>
+<h3>Avaliamos e combinamos</h3><p>Confirmamos valor, prazo e local do atendimento: na sua empresa ou no endereço da Nexar.</p></div>
+<div class="step"><span class="tag">Passo 3</span><span class="n">3</span>
+<div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+<h3>Cadeiras prontas</h3><p>Serviço executado com peças de qualidade e garantia combinada no orçamento.</p></div>
 </div>
+<div class="done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pronto! Equipe sentada, sem dor de cabeça.</div>
+</div></section>
+<style>.trust{padding:36px 0}.trust .badges{margin-top:0;background:#D5DCE4;border-color:#D5DCE4;max-width:none}.trust .badges div{background:#fff;color:var(--ink)}.trust .badges span{color:var(--mut)}@media(min-width:700px){.trust .badges{grid-template-columns:repeat(4,1fr)}}</style>
+<section class="trust"><div class="wrap">
+<div class="badges">
+<div>Atendimento rápido<span>Direto pelo WhatsApp</span></div>
+<div>Técnicos especializados<span>Só cadeiras de escritório</span></div>
+<div>Peças de qualidade<span>Em cada reparo</span></div>
+<div>Garantia no serviço<span>Combinada no orçamento</span></div>
 </div></section>
 
 <style>
