@@ -109,6 +109,7 @@ a{color:inherit}
 <div><i>06</i><h3>Manutenção preventiva</h3><p>Lubrificação, reaperto e verificação para evitar a quebra antes dela acontecer.</p></div>
 <div><i>07</i><h3>Limpeza técnica e hidratação</h3><p>Limpeza e hidratação do tecido e dos rodízios, para uma cadeira mais higiênica.</p></div>
 <div><i>08</i><h3>Lubrificação</h3><p>Elimina rangidos e prolonga a vida útil das peças móveis.</p></div>
+<div><i>09</i><h3>Montagem de cadeiras</h3><p>Montagem completa da cadeira nova, pronta para o uso, com regulagens ajustadas.</p></div>
 </div>
 </div></section>
 
@@ -139,7 +140,14 @@ a{color:inherit}
 .vol{margin-top:18px;padding:16px;border-left:4px solid var(--blue);background:#fff;font-size:15px;display:none}
 .vol.show{display:block}
 .vol b{display:block;margin-bottom:2px}
-.box .r .btn{margin-top:20px}
+.box .r .btn{margin-top:14px}
+.cap{margin-top:20px}
+.cap label{display:block;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin:0 0 6px}
+.cap input{width:100%;height:52px;border:1.5px solid #C7D2DF;border-radius:6px;padding:0 14px;font-size:17px;font-family:inherit;color:var(--navy);background:#fff;margin-bottom:12px}
+.cap input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.cap .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cap .err{color:#B42318;font-size:13.5px;min-height:18px;margin:-4px 0 4px}
+.lgpd{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.45}
 @media(min-width:900px){.box{grid-template-columns:1.2fr 1fr}.box .l,.box .r{padding:36px}}
 </style>
 <section class="sec calc" id="calculadora"><div class="wrap">
@@ -160,7 +168,9 @@ a{color:inherit}
 <p class="note" id="per">Selecione ao menos um serviço.</p>
 <div class="sum" id="sum"></div>
 <div class="vol" id="vol"><b>Empresa com várias cadeiras?</b>A partir de 5 cadeiras a Nexar monta uma proposta personalizada, pensada para a sua empresa. Fale com a gente.</div>
-<a class="btn g big" id="send" href="#" data-wa="">Enviar para a Nexar no WhatsApp</a>
+<div class="cap"><label for="ln">Seu nome</label><input id="ln" type="text" autocomplete="name" placeholder="Como podemos te chamar?" maxlength="80"><label for="lw">Seu WhatsApp</label><input id="lw" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 90000-0000" maxlength="20"><input class="hp" id="lh" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" id="le"></div></div>
+<a class="btn g big" id="send" href="#" data-wa=""><svg class="wa"><use href="#wai"/></svg>Receber orçamento no WhatsApp</a>
+<p class="lgpd">Usamos seu nome e WhatsApp apenas para retornar este orçamento. Não compartilhamos seus dados.</p>
 <p class="note">Valores de referência por cadeira. O valor final é confirmado após avaliação técnica.</p>
 </div>
 </div>
@@ -238,7 +248,8 @@ var S=[
  {id:"reg",n:"Regulagem e alinhamento",p:40},
  {id:"pre",n:"Manutenção preventiva",p:40},
  {id:"lub",n:"Lubrificação",p:40},
- {id:"lim",n:"Limpeza técnica e hidratação",p:50}
+ {id:"lim",n:"Limpeza técnica e hidratação",p:50},
+ {id:"mon",n:"Montagem de cadeira",p:50}
 ];
 function brl(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0})}
 function wa(msg){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)}
@@ -270,8 +281,21 @@ function calc(){
  var msg="Olá! Gostaria de um orçamento para manutenção de cadeiras corporativas da minha empresa.\n\nQuantidade de cadeiras: "+q+"\n";
  if(sel.length){msg+="Serviços: "+sel.map(function(s){return s.n}).join(", ")+"\nEstimativa do site: a partir de "+brl(tot)+"\n"}
  if(loc)msg+="Prefiro atendimento na minha empresa.\n";
+ var ln=document.getElementById("ln").value.trim();
+ if(ln)msg+="Meu nome: "+ln+"\n";
  var a=document.getElementById("send");a.href=wa(msg);a.target="_blank";a.rel="noopener";
+ window.__lead={cadeiras:q,servicos:sel.map(function(s){return s.n}).join(", "),estimativa:sel.length?"a partir de "+brl(tot):"",local:loc};
 }
+var HOOK="https://script.google.com/macros/s/AKfycbya-E4AG3SD5AYQXJskSogoIsbxvZR9XH6nBJFbdzg4JlSBZuNZ_FPZVOey-yVdEqCv/exec";
+document.getElementById("send").addEventListener("click",function(ev){
+ var nome=document.getElementById("ln").value.trim(),w=document.getElementById("lw").value.trim(),er=document.getElementById("le");
+ if(nome.length<2){ev.preventDefault();er.textContent="Informe seu nome.";document.getElementById("ln").focus();return}
+ if(w.replace(/\D/g,"").length<10){ev.preventDefault();er.textContent="Informe seu WhatsApp com DDD.";document.getElementById("lw").focus();return}
+ er.textContent="";calc();
+ var L=window.__lead||{};
+ try{fetch(HOOK,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:nome,whatsapp:w,cadeiras:L.cadeiras,servicos:L.servicos+(L.local?" | atendimento na empresa":""),estimativa:L.estimativa,origem:"site nexarcadeiras.com.br",site:document.getElementById("lh").value})})}catch(e){}
+});
+document.getElementById("ln").addEventListener("input",calc);
 document.getElementById("minus").onclick=function(){n.value=Math.max(1,qty()-1);calc()};
 document.getElementById("plus").onclick=function(){n.value=Math.min(999,qty()+1);calc()};
 n.addEventListener("input",calc);n.addEventListener("blur",function(){n.value=qty();calc()});
